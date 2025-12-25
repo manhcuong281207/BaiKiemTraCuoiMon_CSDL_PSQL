@@ -17,24 +17,27 @@ create table Room (
 );
 
 create table Booking (
-    booking_id serial primary key not null,
-    check_in_date date not null,
-    check_out_date date not null,
-    total_amount decimal(10, 2)
+    booking_id SERIAL PRIMARY KEY NOT NULL,
+    check_in_date DATE NOT NULL,
+    check_out_date DATE NOT NULL,
+    total_amount DECIMAL(10, 2),
+    customer_id VARCHAR(5) NOT NULL,
+    room_id VARCHAR(5) NOT NULL,
+    CONSTRAINT fk_booking_customer
+        FOREIGN KEY (customer_id) REFERENCES Customer(customer_id),
+    CONSTRAINT fk_booking_room
+        FOREIGN KEY (room_id) REFERENCES Room(room_id)
 );
-alter table Booking
-add column customer_id varchar(5) references Customer(customer_id);
-alter table Booking
-add column room_id varchar(5) references Room(room_id);
 
 create table Payment (
-    payment_id serial primary key not null,
-    payment_method varchar(50) not null,
-    payment_date date not null,
-    payment_amount decimal(10, 2)
+    payment_id serial primary key not null ,
+    payment_method VARCHAR(50) NOT NULL,
+    payment_date DATE NOT NULL,
+    payment_amount DECIMAL(10, 2),
+    booking_id INT NOT NULL,
+    CONSTRAINT fk_payment_booking
+        FOREIGN KEY (booking_id) REFERENCES Booking(booking_id)
 );
-alter table Payment
-add column booking_id int references Booking(booking_id);
 
 
 insert into Customer(customer_id, customer_full_name, customer_email, customer_phone, customer_address)
